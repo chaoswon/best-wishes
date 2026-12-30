@@ -1,0 +1,67 @@
+/* One stage for both the scene and its controls. Dialogs keep their own scroll area. */
+html, body { height:100%; overflow:hidden; }
+#app {
+  height:100vh; height:100dvh; min-height:0;
+  background:radial-gradient(ellipse at 64% 46%,#0c2227 0,#07171c 50%,#051217 100%);
+}
+.shell {
+  height:100%; min-height:0; display:grid;
+  grid-template-columns:minmax(250px,min(32vw,430px)) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"header header" "intro scene" "album scene";
+  gap:12px clamp(16px,3vw,60px);
+  padding:max(16px,env(safe-area-inset-top)) max(clamp(16px,3vw,54px),env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(clamp(16px,3vw,54px),env(safe-area-inset-left));
+}
+.topbar {
+  grid-area:header;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand actions" ". help";align-items:center;gap:6px 18px;
+}
+.brand {grid-area:brand;min-width:0}
+.scene-actions {grid-area:actions}
+.topbar .gesture-hint {
+  grid-area:help;position:static;transform:none;margin:0;text-align:right;
+  color:#c6d7cd;font-size:13px;line-height:1.45;letter-spacing:.02em;white-space:normal;
+}
+#scene-view {grid-area:scene;min-width:0;min-height:0;position:relative;overflow:hidden}
+#space {position:absolute;inset:0;width:100%;height:100%}
+.shell .hero {grid-area:intro;align-self:center;min-width:0;max-width:100%;margin:0}
+.shell h1 {font-size:clamp(40px,min(5.4vw,8.8dvh),82px);line-height:1.04;overflow-wrap:anywhere}
+.hero-copy:empty {display:none}
+.shell #box-offer {margin:clamp(14px,2.8vh,28px) 0 0;padding-left:14px}
+.shell #received-album {grid-area:album;align-self:end;min-width:0;max-width:100%}
+#received-album #photo-list {max-height:55px;overflow:auto;flex-wrap:nowrap}
+#received-album #photo-list img{flex:none}
+@media (orientation:portrait) and (max-width:850px) {
+  .shell {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
+    grid-template-areas:"header" "scene" "intro" "album";gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  .topbar {grid-template-areas:"brand actions" "help help";column-gap:6px}
+  .topbar .gesture-hint {text-align:right;font-size:12px}
+  .shell .hero {width:100%}
+  .shell h1 {font-size:clamp(26px,6.6vw,42px)}
+  .shell h1 br {display:none}
+  .shell #box-offer {border:0;margin:7px 0 0;padding:0;max-width:none}
+  #box-offer h2 {font-size:16px}
+  .shell #offer-copy,.shell .hero-copy {font-size:13px;line-height:1.55;max-width:46em;margin:5px 0 9px}
+  .shell #received-album {width:100%;padding:9px 12px}
+  .brand-copy strong {font-size:12px;letter-spacing:.12em}
+  .brand-copy span {font-size:9px;white-space:nowrap}
+  .brand {gap:7px}.brand-mark {width:28px;height:28px}
+}
+@media (max-width:365px) {
+  .brand-copy span {display:none}
+  .scene-actions {gap:4px}
+  .brand-copy strong {font-size:11px}
+  .shell .status,.shell [data-music] {padding:6px 8px}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .shell {padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));gap:5px 12px;grid-template-columns:minmax(220px,36%) minmax(0,1fr)}
+  .topbar .gesture-hint {font-size:12px}
+  .shell h1 {font-size:clamp(25px,7.5dvh,39px)}.shell h1 br {display:none}
+  .shell #box-offer {margin-top:8px;padding-left:10px}
+  .shell #box-offer h2 {font-size:16px}
+  .shell #offer-copy,.shell .hero-copy {font-size:12px;line-height:1.45;margin:4px 0 8px}
+  #received-album {padding:5px 10px}
+}

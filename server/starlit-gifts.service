@@ -1,0 +1,17 @@
+[Unit]
+Description=Starlit Gift photo and wish storage
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/starlit-gifts/gifts.py
+DynamicUser=yes
+StateDirectory=starlit-gifts
+StateDirectoryMode=0700
+Environment=GIFT_DB=/var/lib/starlit-gifts/gifts.sqlite3
+UMask=0077
+Restart=on-failure
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

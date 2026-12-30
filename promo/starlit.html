@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starlit Gift — 把祝福，点亮成一棵树</title>
+  <link rel="stylesheet" href="assets/fonts/local-fonts.css">
+  <style>
+    html,body{margin:0;width:100%;height:100%;background:#020706;overflow:hidden}
+    #film{display:block;width:100vw;height:100vh;object-fit:contain;background:#020706}
+    #boot-error{position:fixed;inset:auto 24px 24px 24px;padding:14px 18px;border:1px solid #8d5a3a;background:#2a120e;color:#ffd9c0;font:13px/1.5 ui-monospace,monospace;display:none;white-space:pre-wrap;z-index:9}
+  </style>
+</head>
+<body>
+  <canvas id="film" width="1920" height="1080" aria-label="Starlit Gift gesture film"></canvas>
+  <pre id="boot-error"></pre>
+  <script type="module">
+    import './js/main.js';
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('boot-error');
+      if (el) { el.style.display = 'block'; el.textContent = String(e.message || e.error || e); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "starlit-christmas-gift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "predev": "node scripts/prepare-hands.mjs",
+    "prebuild": "node scripts/check-gesture-entry.mjs && node scripts/prepare-hands.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

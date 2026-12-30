@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "starlit-gift-vertical",
+    "topic": "星光圣诞礼物（Starlit Gift）产品宣传：一条 9:16 竖屏、以手机端界面演示为主的流程片",
+    "brand": "STARLIT GIFT · 星光圣诞礼物",
+    "deliverable": "61s 竖屏 MP4（1080×1920）+ 720p 分享版 + 封面帧 + 1fps 接触表 + 参数说明"
+  },
+  "duration": 61,
+  "fps": 30,
+  "size": { "w": 1080, "h": 1920 },
+  "aspect": "9:16",
+  "styles": [
+    { "no": 1, "title": "手势引导", "screen": "guide", "recipe": "竖屏手机端 · 摄像头授权 + 手势教学" },
+    { "no": 2, "title": "写贺卡", "screen": "letter", "recipe": "竖屏手机端 · 收礼人/祝福语/署名输入" },
+    { "no": 3, "title": "排照片", "screen": "photos", "recipe": "竖屏手机端 · 12 宫格选图" },
+    { "no": 4, "title": "逐张配文", "screen": "caption", "recipe": "竖屏手机端 · 大图 + 配文输入" },
+    { "no": 5, "title": "检查礼盒", "screen": "review", "recipe": "竖屏手机端 · 摘要清单 + 体验开盒" },
+    { "no": 6, "title": "支付 ¥6.90", "screen": "pay", "recipe": "竖屏手机端 · 订单 + 支付成功" },
+    { "no": 7, "title": "礼物链接", "screen": "link", "recipe": "竖屏手机端 · 链接生成/复制/分享" },
+    { "no": 8, "title": "收礼人开盒", "screen": "unbox", "recipe": "竖屏全屏 · 开盒 + 粒子树生长" },
+    { "no": 9, "title": "捏合摘回忆", "screen": "pinch", "recipe": "竖屏全屏 · 手势摘照片 + 相纸展开" },
+    { "no": 10, "title": "挥手许愿", "screen": "wish", "recipe": "竖屏全屏 · 流星雨 + 星尘组字" },
+    { "no": 11, "title": "收下珍藏", "screen": "keep", "recipe": "竖屏全屏 · 树收进礼盒 + 标签" }
+  ],
+  "theme": { "id": "amber-noir", "accentOverride": null },
+  "ending": { "cta": "做一份会发光的圣诞礼物", "hasQr": false },
+  "music": { "style": "electronic", "bpm": 120 },
+  "notes": "[default] duration=61s / N=11 / fps=30 / music=electronic 120BPM A minor；画幅=9:16（用户确认「6的竖屏」= 9:16）。品牌色板沿用产品自身 token：墨绿 #071c18 / #0b2b24、旧金 #f2cf87、奶油 #f6ead0、薄荷 #9de1c5、玫瑰 #ef9b8f；主题 amber-noir 只负责外场（近黑 + 旧金）、HUD、大字卡与材质。手机为常驻主体，11 段界面在手机内切换；大字卡以「幕布」方式砸下/掀起做卡点。不出现真人镜头；照片为项目内演示图库素材。"
+}

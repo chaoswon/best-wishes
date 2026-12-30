@@ -1,0 +1,106 @@
+.gift-workspace {box-sizing:border-box;width:min(940px,100%);margin:0 auto;padding:clamp(16px,3vw,34px);pointer-events:auto;color:#f5efdf;border:1px solid #53645a;border-radius:22px;background:linear-gradient(145deg,#203c36,#182e2b 72%);box-shadow:0 20px 65px #06120f66}
+.composer-head,.album-pane>header,.wish-heading,.composer-actions,.composer-actions>div,#order-library header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.composer-head {margin-bottom:20px}
+.composer-head h2,#order-library h2,.album-pane h3 {margin:0;font-family:Georgia,"Songti SC",serif;font-weight:500;letter-spacing:.02em}
+.composer-head h2 {font-size:clamp(24px,3vw,32px)}
+#recover-order,#library-close,.album-edit button,#box-preview {color:#e5ebdf;background:transparent;border:1px solid #647870;border-radius:10px;min-height:44px;padding:8px 14px}
+#recover-order {margin:0;width:auto;font-size:13px}
+#recover-order span {margin-left:6px;color:#f2ce86}
+#box-editor {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);min-width:0;border:0;margin:0;padding:0}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.letter-paper {position:relative;align-self:start;padding:clamp(20px,3vw,32px);border-radius:6px;background:linear-gradient(118deg,#fbf2dc,#f1e5ca);color:#2d413a;box-shadow:0 5px 14px #061e1850}
+.letter-paper label,.album-pane small {font-size:13px;line-height:1.5}
+.letter-paper label {display:block;color:#526658}
+.letter-paper input,.letter-paper textarea {width:100%;min-width:0;box-sizing:border-box;font:17px/1.5 "Georgia","Songti SC",serif;border:0;border-bottom:1px solid #bcb6a2;border-radius:0;background:transparent;color:#263d34;padding:8px 0}
+.letter-paper input {min-height:44px}
+.letter-paper input::placeholder {color:#767e72}
+#box-to {width:calc(100% - 66px)}
+.letter-paper textarea {font-size:clamp(20px,2.1vw,25px);resize:vertical;min-height:76px;margin-bottom:16px}
+.wish-heading {margin-top:20px}.wish-heading small {color:#586359;font-size:12px;font-variant-numeric:tabular-nums}
+.letter-paper :is(input,textarea):focus-visible {outline:2px solid #5c7967;outline-offset:3px}
+.postage {position:absolute;right:22px;top:21px;width:43px;height:52px;display:grid;place-items:center;background:#335549;outline:1px dashed #667f68;outline-offset:3px;transform:rotate(7deg);box-shadow:inset 0 0 0 3px #cbbf99,inset 0 0 0 4px #486859}
+.postage i {width:26px;height:32px;background:linear-gradient(#efda97,#c5bb8e);clip-path:polygon(50% 0,70% 33%,61% 30%,84% 58%,69% 55%,94% 83%,55% 83%,55% 100%,45% 100%,45% 83%,6% 83%,30% 55%,15% 58%,39% 30%,29% 33%)}
+.album-pane {align-self:start;min-width:0}.album-pane>header{margin:2px 0 12px}.album-pane h3{font-size:21px}
+.album-pane small,#order-library>p {color:#bfcec1}
+#box-add-photo {display:grid;justify-items:center;align-content:center;gap:6px;width:100%;min-height:166px;padding:14px;color:#f6dfaa;border:1px dashed #889682;border-radius:12px;background:#ffffff05}
+#box-add-photo span {font-size:16px;font-weight:600}
+.photo-mark {position:relative;width:30px;height:24px;margin:6px 0;border:2px solid #d0c29d;border-radius:4px;transform:rotate(-7deg);box-shadow:4px -4px 0 -1px #345148,4px -4px 0 0 #acb7a2}
+.photo-mark::after {content:'+';position:absolute;inset:0;font:20px/20px system-ui;color:#efdcac}
+.album-pane.filled #box-add-photo {display:flex;justify-content:center;min-height:44px}.album-pane.filled #box-add-photo small,.album-pane.filled .photo-mark {display:none}
+#box-album:empty,#upload-feedback:empty {display:none}
+.album-index {display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin:12px 0}
+.album-index button {position:relative;aspect-ratio:1;min-height:44px;padding:2px;background:none;border:2px solid transparent;border-radius:6px}
+.album-index button[aria-pressed=true]{border-color:#f6cf82}
+.album-index img {width:100%;height:100%;object-fit:cover;border-radius:3px}
+.album-index span {position:absolute;bottom:4px;right:4px;min-width:17px;padding:0 3px;border-radius:3px;color:white;background:#10211de6;font-size:11px}
+.album-edit {display:grid;gap:6px}.album-edit label {font-size:13px;color:#c5d4c8}
+.album-edit input {width:100%;min-width:0;padding:10px 12px;border:1px solid #6b8075;border-radius:8px;background:#132b25;color:#fff5e0;font:16px/1.4 system-ui}
+.album-edit div {display:flex;flex-wrap:wrap;gap:5px}.album-edit button {font-size:13px;padding:6px 10px}.album-edit button:last-child {margin-left:auto;color:#ffd6bd}
+#editor-error,#upload-feedback {color:#ffe0a3;font-size:13px;margin:10px 0}
+.composer-actions {margin-top:24px;padding-top:18px;border-top:1px solid #71827769}
+.composer-actions p {color:#c4d1c7;font-size:13px;margin:0}
+.composer-actions button {min-height:46px;font:600 15px/1.4 system-ui;padding:10px 22px;border-radius:10px}
+#send-button span {margin-left:6px}.composer-actions>div{gap:8px}
+#order-library {color:#f6efdf;background:#1a322c;border:1px solid #64786c;border-radius:18px;width:min(460px,calc(100% - 32px));max-height:80dvh;padding:22px}
+#order-library::backdrop {background:#07130fbb}#order-library h2 {font-size:23px}#order-library>p {font-size:13px;margin:5px 0 20px}
+#library-close {min-width:44px;font-size:20px}
+#library-items {display:grid;gap:8px}
+#library-items button {display:grid;text-align:left;gap:4px;width:100%;padding:13px 40px 13px 14px;position:relative;border-radius:10px;border:1px solid #63796d;background:#223f36;color:#fff5df;overflow-wrap:anywhere}
+#library-items button::after {content:'›';position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:20px}
+#library-items small {color:#bdcec2}
+#received-album {pointer-events:auto;align-self:flex-start;border-radius:16px;padding:14px;background:#122e28ef}
+#received-album #mode-label {font-size:12px;color:var(--muted)}
+#received-album button {min-height:44px}
+.recipient .gift-workspace {display:none}
+@media(max-width:700px){
+  .shell .gift-workspace {padding:16px;border-radius:16px}
+  #box-editor {grid-template-columns:1fr;gap:18px}
+  .letter-paper{padding:18px 20px}
+  .composer-head{margin-bottom:14px}
+  #box-add-photo{min-height:90px}
+  .composer-actions {flex-direction:column;align-items:stretch;margin-top:18px;gap:12px}
+  .composer-actions>div{display:grid;grid-template-columns:1fr 1.4fr}
+  .composer-actions button{padding:9px 10px}
+}
+
+.letter-paper input[aria-invalid=true] {border-bottom-color:#9c4636;}
+
+/* A dedicated writing desk keeps the scene clear while a gift is being made. */
+.offer-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.offer-actions #recover-order {color:#d8e2d7;border:0;background:transparent}
+dialog.gift-workspace {width:min(550px,calc(100% - 30px));max-height:90dvh;margin:auto;padding:clamp(19px,4vw,32px);overflow:auto;overscroll-behavior:contain;box-shadow:0 28px 100px #020c0dc9}
+.gift-workspace::backdrop,.camera-gate::backdrop {background:#061013bb;backdrop-filter:blur(6px)}
+.gift-workspace[open],.camera-gate[open] {animation:desk-enter .25s ease-out both}
+#box-editor {display:block}
+#box-editor>section:not([hidden]) {animation:paper-enter .24s ease-out both}
+.maker-steps {display:flex;gap:8px;list-style:none;margin:0 0 20px;padding:0}
+.maker-steps li {flex:1;border-top:2px solid #5d7065;padding-top:5px;color:#b8c9c0;font-size:13px}
+.maker-steps li[aria-current=step] {color:#ffe2a6;border-color:#f3c66f;font-weight:650}
+.maker-steps li.complete {border-color:#a7d2b9}
+#maker-close,.camera-gate .sheet-close {background:transparent;border:1px solid #7d938566;color:#e8eadb;border-radius:50%;width:44px;height:44px;font:22px/1 sans-serif}
+#maker-back {border:0;background:transparent;color:#c6d5c7}
+.composer-actions {flex-direction:row;align-items:center;justify-content:space-between}
+.composer-actions>div {margin-left:auto;display:block}
+#maker-next,#send-button {min-height:46px}
+#box-summary {padding:24px;border:1px solid #b49d71;border-radius:14px;background:linear-gradient(135deg,#faf2df,#e9d9b8);color:#2a4034}
+#box-summary p {margin:0;font-size:14px;overflow-wrap:anywhere}
+#box-summary h3 {font:500 clamp(24px,4vw,32px)/1.5 Georgia,"Songti SC",serif;overflow-wrap:anywhere;margin:15px 0}
+#summary-from {text-align:right}
+#summary-photos {display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 7px}
+#summary-photos img {width:42px;height:52px;object-fit:cover;border:3px solid #fff8e9;box-shadow:0 1px 5px #51452f44}
+#box-summary #box-preview {margin-top:16px;width:100%;border-color:#637463;color:#284237}
+.camera-gate {margin:auto;position:fixed;border:1px solid #c9bc8a7a;border-radius:22px;width:min(405px,calc(100% - 28px));max-height:90dvh;overflow:auto;text-align:center;padding:28px 24px;color:#f5ecd6;background:radial-gradient(ellipse at top,#2a5149,#112b2b 85%)}
+.camera-gate .sheet-close {position:absolute;right:12px;top:12px}
+.gate-seal {border:1px solid #ddc18670;border-radius:50%;margin:5px auto 19px;width:54px;height:54px;color:#ffe1a3;font:42px/54px Georgia,serif}
+.camera-gate h2 {font:500 27px/1.4 Georgia,"Songti SC",serif;margin:0}
+.camera-gate p {font-size:14px;line-height:1.65;color:#cbd8cd}
+.camera-gate .gate-pose {color:#f4dbad}
+#camera-error {color:#ffdfab}
+#guide-start {min-height:46px;min-width:156px;font-size:15px}
+.camera-gate #hand-lesson {position:static;transform:none;max-width:100%;margin:12px auto;text-align:left}
+#palm-progress {width:110px;height:3px;background:#cdbb8a44;margin:0 auto}
+#palm-progress i {display:block;height:100%;background:#f5dea4;transform:scaleX(var(--hold,0));transform-origin:left}
+@keyframes desk-enter {from{opacity:.15;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes paper-enter {from{opacity:.2;transform:translateX(9px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:600px){dialog.gift-workspace {width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:20px 20px 0 0;padding:20px 16px max(16px,env(safe-area-inset-bottom))}.composer-actions button{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){dialog.gift-workspace[open],.camera-gate[open],#box-editor>section:not([hidden]) {animation:none}}

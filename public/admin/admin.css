@@ -1,0 +1,16 @@
+:root{color-scheme:light;--green:#18463d;--ink:#192f2b;--muted:#546761;--line:#d6e0d8;font:15px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink);background:#f4f6f1}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}
+header{background:#103b32;color:#fff;padding:14px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;min-height:70px}
+.brand{font-weight:650;font-size:14px;letter-spacing:.14em}.brand i{font-style:normal;color:#e9c273;font-size:24px;vertical-align:middle;margin-right:.45rem}
+main{max-width:900px;margin:clamp(26px,6vh,70px) auto;padding:0 20px}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em}h2{font-size:22px}p,dt{color:var(--muted)}
+button,input{font:inherit}button{cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--green);padding:8px 14px;border-radius:8px}
+button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible{outline:3px solid #88b9a6;outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+.primary,nav button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.title,.actions,footer,.row-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.title p{margin-top:4px}
+nav{display:flex;gap:7px;margin:22px 0;flex-wrap:wrap}b{font-variant-numeric:tabular-nums;font-size:.82em;margin-left:.25em}
+article,#login,.empty,dialog{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}article{margin-bottom:12px}.row-head strong{font-size:21px}.channel{font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 15px;margin:16px 0}dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.actions{justify-content:flex-end}.empty{text-align:center;padding:48px 16px}.empty strong{display:block;font-size:18px}.empty p{margin-top:6px}
+#login{max-width:400px;margin:12vh auto 0}label{display:block;color:var(--muted);margin:18px 0 5px}input{width:100%;border-radius:8px;border:1px solid var(--line);padding:10px;color:var(--ink)}#login button{width:100%;margin-top:14px}#feedback,#dialog-error{margin:12px 0;color:#725327}
+dialog{width:min(420px,calc(100% - 28px));color:var(--ink)}dialog::backdrop{background:#102a23a8}dialog p{margin-top:9px}
+@media(max-width:500px){main{padding:0 14px}.title{align-items:flex-start}.title>button{white-space:nowrap}nav button{padding:8px 10px}.actions>*{flex:1}article{padding:16px}#login{margin-top:7vh}}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<title>收款核对 · Starlit Gift</title><link rel="stylesheet" href="./admin.css"><script defer src="./admin.js"></script>
+</head><body>
+<header><span class="brand"><i aria-hidden="true">✦</i> STARLIT GIFT</span><button id="logout" hidden>退出登录</button></header>
+<main>
+<section id="login" hidden><h1>管理员登录</h1><form id="login-form"><label for="password">核款后台密码</label><input id="password" type="password" autocomplete="current-password" required><button class="primary">登录</button></form></section>
+<section id="ledger" hidden><div class="title"><div><h1>收款核对</h1><p>核对支付宝或微信账单后，向买家发放礼盒。</p></div><button id="refresh">刷新订单</button></div>
+<nav aria-label="核款状态"><button data-state="pending">待核款 <b>0</b></button><button data-state="confirmed">已发放 <b>0</b></button><button data-state="rejected">已退回 <b>0</b></button></nav>
+<div id="orders"></div><footer id="pages" hidden><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer></section>
+<p id="feedback" role="status">正在连接后台…</p></main>
+<dialog id="decision"><form id="review-form"><h2 id="decision-title"></h2><p id="instructions"></p><dl id="details"></dl>
+<label id="amount-label" for="received">实际到账金额（元）</label><input id="received" inputmode="decimal" autocomplete="off" placeholder="填写账单中的金额">
+<p role="alert" id="dialog-error"></p><div class="actions"><button type="button" id="cancel">取消</button><button id="submit" class="primary"></button></div></form></dialog>
+</body></html>

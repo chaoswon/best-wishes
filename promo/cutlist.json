@@ -1,0 +1,276 @@
+{
+  "duration": 61,
+  "fps": 30,
+  "bpm": 120,
+  "beat": 0.5,
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "opening": {
+    "start": 0,
+    "end": 8
+  },
+  "rounds": [
+    {
+      "k": 1,
+      "card": [
+        8,
+        9
+      ],
+      "seg": [
+        9,
+        12
+      ],
+      "layout": 0,
+      "accent": "#f2cf87",
+      "line": "还没想好",
+      "keyword": "送什么？",
+      "screen": "guide",
+      "zoom": {
+        "x": 377,
+        "y": 1120,
+        "s": 1.16
+      }
+    },
+    {
+      "k": 2,
+      "card": [
+        12,
+        13
+      ],
+      "seg": [
+        13,
+        16
+      ],
+      "layout": 1,
+      "accent": "#ef9b8f",
+      "line": "写一句话",
+      "keyword": "给她",
+      "screen": "letter",
+      "zoom": {
+        "x": 377,
+        "y": 700,
+        "s": 1.12
+      }
+    },
+    {
+      "k": 3,
+      "card": [
+        16,
+        17
+      ],
+      "seg": [
+        17,
+        20
+      ],
+      "layout": 2,
+      "accent": "#9de1c5",
+      "line": "挑 12 张",
+      "keyword": "旧照片",
+      "screen": "photos",
+      "zoom": {
+        "x": 377,
+        "y": 820,
+        "s": 1.14
+      }
+    },
+    {
+      "k": 4,
+      "card": [
+        20,
+        21
+      ],
+      "seg": [
+        21,
+        24
+      ],
+      "layout": 3,
+      "accent": "#f6ead0",
+      "line": "每张都配",
+      "keyword": "一句",
+      "screen": "caption",
+      "zoom": {
+        "x": 377,
+        "y": 620,
+        "s": 1.12
+      }
+    },
+    {
+      "k": 5,
+      "card": [
+        24,
+        25
+      ],
+      "seg": [
+        25,
+        28
+      ],
+      "layout": 0,
+      "accent": "#f2cf87",
+      "line": "先看看",
+      "keyword": "她的反应",
+      "screen": "review",
+      "zoom": {
+        "x": 377,
+        "y": 900,
+        "s": 1.08
+      }
+    },
+    {
+      "k": 6,
+      "card": [
+        28,
+        29
+      ],
+      "seg": [
+        29,
+        32
+      ],
+      "layout": 1,
+      "accent": "#9de1c5",
+      "line": "只要",
+      "keyword": "¥6.90",
+      "screen": "pay",
+      "zoom": {
+        "x": 377,
+        "y": 860,
+        "s": 1.1
+      }
+    },
+    {
+      "k": 7,
+      "card": [
+        32,
+        33
+      ],
+      "seg": [
+        33,
+        36
+      ],
+      "layout": 2,
+      "accent": "#ef9b8f",
+      "line": "一条",
+      "keyword": "专属链接",
+      "screen": "link",
+      "zoom": {
+        "x": 377,
+        "y": 760,
+        "s": 1.12
+      }
+    },
+    {
+      "k": 8,
+      "card": [
+        36,
+        37
+      ],
+      "seg": [
+        37,
+        40
+      ],
+      "layout": 3,
+      "accent": "#f2cf87",
+      "line": "她点开",
+      "keyword": "就能拆",
+      "screen": "unbox",
+      "zoom": {
+        "x": 377,
+        "y": 900,
+        "s": 1.0
+      }
+    },
+    {
+      "k": 9,
+      "card": [
+        40,
+        41
+      ],
+      "seg": [
+        41,
+        44
+      ],
+      "layout": 0,
+      "accent": "#9de1c5",
+      "line": "捏一下",
+      "keyword": "摘一张",
+      "screen": "pinch",
+      "zoom": {
+        "x": 377,
+        "y": 860,
+        "s": 1.04
+      }
+    },
+    {
+      "k": 10,
+      "card": [
+        44,
+        45
+      ],
+      "seg": [
+        45,
+        48
+      ],
+      "layout": 1,
+      "accent": "#ef9b8f",
+      "line": "挥挥手",
+      "keyword": "唤来流星",
+      "screen": "wish",
+      "zoom": {
+        "x": 377,
+        "y": 800,
+        "s": 1.02
+      }
+    },
+    {
+      "k": 11,
+      "card": [
+        48,
+        49
+      ],
+      "seg": [
+        49,
+        52
+      ],
+      "layout": 2,
+      "accent": "#f2cf87",
+      "line": "握拳",
+      "keyword": "收进心里",
+      "screen": "keep",
+      "zoom": {
+        "x": 377,
+        "y": 840,
+        "s": 1.02
+      }
+    }
+  ],
+  "moreCard": {
+    "start": 52,
+    "end": 53,
+    "line": "还有",
+    "keyword": "更多？"
+  },
+  "flashes": {
+    "start": 53,
+    "end": 55,
+    "items": [
+      "手势",
+      "照片",
+      "配文",
+      "¥6.90",
+      "链接",
+      "开盒",
+      "流星",
+      "珍藏"
+    ]
+  },
+  "ending": {
+    "start": 55,
+    "end": 61,
+    "title": "把祝福，点亮成一棵树",
+    "brand": "STARLIT GIFT",
+    "brandCn": "星光圣诞礼物",
+    "cta": "做一份会发光的圣诞礼物",
+    "url": "best-wishes.chaoswon.club"
+  }
+}

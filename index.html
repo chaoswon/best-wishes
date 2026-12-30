@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07151b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Starlit Gift · 星光圣诞礼物</title>
+    <style>
+      :root {
+        --ink: #f6efe2;
+        --muted: #a8b9b4;
+        --line: rgba(238, 224, 190, 0.18);
+        --glass: rgba(10, 28, 31, 0.64);
+        --gold: #f4c56b;
+        --mint: #9de1c5;
+        --rose: #ef9b8f;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: #07151b; }
+      body {
+        color: var(--ink);
+        font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+
+      #app { min-height: 100vh; position: relative; overflow: hidden; }
+      #space { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      .vignette {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(circle at 52% 44%, rgba(23, 80, 71, 0.09), transparent 35%),
+          linear-gradient(90deg, rgba(2, 10, 14, .72), transparent 32%, transparent 68%, rgba(2, 10, 14, .68));
+      }
+
+      .shell {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        padding: 30px 38px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .topbar, .bottom-bar, .hero, .control-panel, .notice, .photo-slot { pointer-events: auto; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 34px; height: 34px; border: 1px solid rgba(244,197,107,.8); border-radius: 50%;
+        display: grid; place-items: center; color: var(--gold); font-size: 17px;
+        box-shadow: 0 0 24px rgba(244,197,107,.18);
+      }
+      .brand-copy { line-height: 1.05; }
+      .brand-copy strong { display: block; font-size: 14px; letter-spacing: .18em; font-weight: 600; }
+      .brand-copy span { color: var(--muted); font-size: 11px; letter-spacing: .07em; }
+      .status {
+        display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px;
+        padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(6, 21, 25, .38);
+      }
+      .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+
+      .hero { margin-top: clamp(48px, 10vh, 125px); max-width: 390px; }
+      .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 18px; }
+      h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(46px, 6.1vw, 86px); line-height: .93; letter-spacing: -.055em; margin: 0; }
+      h1 em { color: var(--gold); font-style: normal; }
+      .hero-copy { max-width: 305px; margin: 22px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .hero-copy strong { color: var(--ink); font-weight: 500; }
+
+      .bottom-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+      .gift-card {
+        width: min(430px, 100%); padding: 20px 22px 19px; border: 1px solid var(--line); border-radius: 22px;
+        background: linear-gradient(130deg, rgba(19,48,48,.82), rgba(8,25,29,.58)); backdrop-filter: blur(12px);
+        box-shadow: 0 18px 60px rgba(0,0,0,.18);
+      }
+      .gift-card-kicker { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); font-size:10px; letter-spacing:.18em; margin-bottom:12px; }
+      .gift-card-kicker b { color:var(--gold); font-weight:500; letter-spacing:.04em; font-size:11px; }
+      .gift-card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .gift-card-label { color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+      .gift-card-name { color: var(--gold); font-size: 11px; }
+      .wish-input {
+        width: 100%; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(238,224,190,.35);
+        outline: 0; padding: 3px 0 10px; font-size: 19px; font-family: Georgia, serif;
+      }
+      .wish-input::placeholder { color: rgba(246,239,226,.38); }
+      .gift-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 13px; color: var(--muted); font-size: 11px; }
+      .send-button {
+        border: 0; border-radius: 999px; padding: 10px 15px; color: #122a29; background: var(--gold); font-size: 12px; font-weight: 700;
+        transition: transform .2s, box-shadow .2s;
+      }
+      .send-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,197,107,.22); }
+
+      .control-panel {
+        width: min(300px, 100%); padding: 15px; border: 1px solid var(--line); border-radius: 18px;
+        background: var(--glass); backdrop-filter: blur(14px);
+      }
+      .control-title { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; letter-spacing: .12em; margin-bottom: 12px; }
+      .control-title span:last-child { color: var(--gold); letter-spacing: .04em; }
+      .controls { display: flex; gap: 8px; }
+      .control-button {
+        flex: 1; color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid rgba(238,224,190,.16); border-radius: 11px; padding: 10px 8px; font-size: 12px;
+        transition: .2s ease;
+      }
+      .control-button:hover, .control-button.active { color: #102726; background: var(--mint); border-color: var(--mint); }
+      .upload-button { display: block; text-align: center; cursor: pointer; margin-top: 8px; width: 100%; color: var(--gold); background: transparent; border: 1px dashed rgba(244,197,107,.45); border-radius: 11px; padding: 10px; font-size: 12px; }
+      .upload-button:hover { background: rgba(244,197,107,.08); }
+      #photo-input { display: none; }
+
+      .gesture-hint {
+        position: fixed; left: 50%; bottom: 29px; transform: translateX(-50%); z-index: 3;
+        color: rgba(246,239,226,.68); font-size: 11px; letter-spacing: .12em; white-space: nowrap; pointer-events: none;
+      }
+      .gesture-hint b { color: var(--mint); font-weight: 500; }
+      .toast {
+        position: fixed; z-index: 8; top: 26px; left: 50%; transform: translate(-50%, -20px); opacity: 0; pointer-events: none;
+        color: #122a29; background: var(--gold); border-radius: 999px; padding: 10px 17px; font-size: 12px; transition: .28s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .modal-backdrop { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; background: rgba(2,11,14,.64); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+      .modal-backdrop:not(.show) { visibility: hidden; }
+      .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+      .modal { width: min(390px, calc(100vw - 40px)); padding: 31px; border: 1px solid rgba(244,197,107,.4); border-radius: 22px; background: #102e2f; text-align: center; box-shadow: 0 20px 90px rgba(0,0,0,.4); }
+      .modal-star { color: var(--gold); font-size: 28px; margin-bottom: 13px; }
+      .modal h2 { font-family: Georgia, serif; font-weight: 400; font-size: 30px; margin: 0 0 8px; }
+      .modal p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 22px; }
+      .modal-close { border: 1px solid rgba(244,197,107,.45); background: transparent; color: var(--gold); border-radius: 999px; padding: 10px 24px; font-size: 12px; }
+      .guide { width: min(450px, calc(100vw - 36px)); padding: 28px; border: 1px solid rgba(157,225,197,.38); border-radius: 22px; background: linear-gradient(145deg, #123737, #0b2429); box-shadow: 0 24px 90px rgba(0,0,0,.5); }
+      .scene-fallback { position: fixed; z-index: 1; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 36px)); padding: 19px; border: 1px solid rgba(244,197,107,.3); border-radius: 16px; color: var(--muted); background: rgba(13,42,42,.86); text-align: center; font-size: 13px; line-height: 1.7; display: none; }
+      .scene-fallback.show { display: block; }
+
+      @media (max-width: 720px) {
+        .shell { padding: 20px 18px 22px; }
+        .status { padding: 7px 10px; font-size: 10px; }
+        .hero { margin-top: 42px; }
+        h1 { font-size: clamp(49px, 16vw, 74px); }
+        .hero-copy { margin-top: 17px; font-size: 13px; }
+        .bottom-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+        .gift-card, .control-panel { width: 100%; }
+        .gesture-hint { bottom: 8px; font-size: 9px; letter-spacing: .07em; }
+      }
+    #photo-list { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+      #photo-list img { width:40px; height:42px; object-fit:cover; border:2px solid #eee2ce; border-radius:4px; }
+      #photo-list button { position:relative; padding:0; border:0; background:none; }
+      #photo-list button::after { content:'×'; position:absolute; right:-2px; top:-4px; border-radius:50%; background:#17332e; color:white; width:16px; }
+      #photo-status { font-size:12px; color:var(--muted); }
+      #gift-link { display:block; width:100%; padding:9px; margin-bottom:12px; }
+      .recipient h1 { font-size:clamp(32px,5vw,64px); line-height:1.15; overflow-wrap:anywhere; }
+      .recipient #choose-photo, .recipient #wish-input, .recipient .gift-card-head {display:none;}
+      button:disabled {opacity:.6;}
+    [hidden] { display:none !important; }
+      #box-editor, .box-dialog {font-size:14px;}
+    .box-dialog button,#box-replay {
+      color:var(--ink);background:#173433;border:1px solid var(--line);padding:8px;border-radius:8px;max-width:100%;
+    }
+    .box-field {display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:center;margin:7px 0;color:var(--muted);font-size:13px;}
+    .box-dialog {color:var(--ink);background:linear-gradient(160deg,#143b38,#0b2429);border:1px solid rgba(157,225,197,.32);border-radius:22px;width:min(440px,calc(100vw - 30px));max-height:88vh;text-align:left;padding:25px;box-shadow:0 24px 100px rgba(0,0,0,.5);}
+    .box-dialog::backdrop {background:#041214cc;}
+    .box-dialog img {display:block;margin:12px auto;max-width:100%;max-height:46vh;object-fit:contain;}
+    #private-link {width:100%;margin:8px 0;}
+    .dialog-kicker { color:var(--mint); font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+    .dialog-title { margin-top:7px; font-family:Georgia,serif; font-size:28px; font-weight:400; }
+    .dialog-close { float:right; border:0; color:var(--muted); background:transparent; padding:4px 0; }
+    .payment-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:18px 0; }
+    .payment-step { color:var(--muted); font-size:10px; text-align:center; padding:8px 4px; border-radius:9px; background:rgba(255,255,255,.04); }
+    .payment-step.active { color:#112c2b; background:var(--mint); }
+    .payment-step b { display:block; margin-bottom:3px; font-size:11px; }
+    .payment-card { border:1px solid rgba(238,224,190,.15); border-radius:14px; padding:13px; background:rgba(0,0,0,.12); }
+    .payment-card label { margin:0; color:var(--muted); font-size:12px; }
+    .payment-card select,.payment-card input { margin-top:6px; width:100%; color:var(--ink); background:#173433; border:1px solid rgba(238,224,190,.2); padding:9px; border-radius:9px; }
+    #receipt-code { display:block; width:min(220px,100%); max-height:290px; object-fit:contain; margin:13px auto; border-radius:12px; background:#fff; padding:8px; }
+    #manual-form p { color:var(--muted); font-size:12px; line-height:1.65; margin:10px 0; }
+    #manual-claim button { width:100%; margin-top:10px; color:#112c2b; border:0; background:var(--gold); border-radius:10px; padding:11px; font-weight:700; }
+    #manual-order { color:var(--gold); font-size:11px; margin:0 0 10px; overflow-wrap:anywhere; }
+    #pay-message { min-height:24px; color:var(--muted); font-size:13px; line-height:1.6; margin:8px 0 12px; }
+    #box-offer { max-width:350px; margin:16px 0; font-size:14px; line-height:1.65; color:var(--muted); }
+    #box-offer h2 { color:var(--ink); font-size:22px; margin:0; }
+    #box-offer p { margin:5px 0 10px; }
+    #open-paid {display:block;color:var(--gold);margin:10px;}
+    #box-album:empty { display:none; }
+    #box-offer {border-left:2px solid #ac8650;padding-left:16px;margin:24px 0;}
+    .order-line {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;}
+    #manual-order {margin:0;font-variant-numeric:tabular-nums;}
+    #copy-order,#back-scan,#save-recovery {font-size:12px;background:transparent;color:var(--mint);white-space:nowrap;}
+    #enter-reference,#story-next,#open-paid {display:block;width:100%;margin:12px 0 0;text-align:center;color:#18302b;background:var(--gold);padding:12px;border:0;border-radius:12px;text-decoration:none;font-weight:650;}
+    #manual-claim #back-scan {background:transparent;color:var(--mint);font-weight:400;}
+    #save-recovery {display:block;margin:12px auto 0;}
+    #receipt-code {max-height:260px;width:auto;max-width:100%;}
+    #checkout[open],#story[open] {animation:reveal .2s ease-out;}
+    @keyframes reveal {from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    :focus-visible {outline:2px solid var(--gold);outline-offset:3px;}
+    @media(max-width:720px){.box-dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;max-height:92dvh;padding:22px max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom));}.box-dialog input,#box-editor input{font-size:16px;}body:has(dialog[open]){overflow:hidden;}.gift-card-foot{gap:8px;}.gesture-hint{position:static;transform:none;text-align:center;margin:0 12px 10px;white-space:normal;}}
+    @media(prefers-reduced-motion:reduce){#checkout[open],#story[open]{animation:none;}}
+    .scene-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    [data-music]{background:#102725;border:1px solid #bbab7957;color:#ead6ad;border-radius:24px;min-height:40px;padding:7px 12px;font:13px/1.3 system-ui,sans-serif;white-space:nowrap}
+    [data-music]::before{content:"♫";margin-right:5px}
+    [data-music][data-playing=true]{color:#b9e6d5;border-color:#97cdac80}
+    .story-music{position:absolute;z-index:4;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}
+    @media(max-width:540px){.topbar{gap:6px;align-items:flex-start}.scene-actions{gap:4px}.scene-actions [data-music]{font-size:11px;padding:5px 9px;min-height:32px}}
+    #hand-lesson{position:fixed;z-index:6;top:82px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:11px 18px;border:1px solid #ead29a55;border-radius:16px;background:#14312ef0;color:#f6eacb;pointer-events:none;max-width:94vw;width:max-content}
+    #hand-lesson small,#hand-lesson strong{display:block}#hand-lesson small{font-size:11px;color:#bfd0bd}#hand-lesson strong{font-size:15px;margin-top:4px}
+    .lesson-stars{position:relative;width:46px;height:44px}.lesson-stars i{position:absolute;top:50%;left:50%;width:4px;height:4px;background:#ffdf89;border-radius:50%;box-shadow:0 0 7px #ffd279;transition:transform 1.2s ease}
+    .lesson-stars i:nth-child(1){--x:-15px;--y:-12px}.lesson-stars i:nth-child(2){--x:16px;--y:-10px}.lesson-stars i:nth-child(3){--x:10px;--y:13px}.lesson-stars i:nth-child(4){--x:-10px;--y:12px}.lesson-stars i:nth-child(5){--x:0px;--y:-18px}
+    #hand-lesson[data-pose=bloom] i{transform:translate(var(--x),var(--y))}#hand-lesson[data-pose=tree] i{transform:translate(calc(var(--x)*.35),calc(var(--y)*.65))}
+    @media(prefers-reduced-motion:reduce){.lesson-stars i{transition:none}}
+    </style>
+    <link rel="stylesheet" href="/src/unboxing.css">
+    <link rel="stylesheet" href="/src/composer.css">
+    <link rel="stylesheet" href="/src/scene-layout.css">
+  </head>
+  <body>
+    <main id="app">
+      <section class="shell">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">✦</div>
+            <div class="brand-copy"><strong>STARLIT GIFT</strong><span>DIGITAL CHRISTMAS · 2026</span></div>
+          </div>
+          <div class="scene-actions"><button type="button" data-music>关闭音乐</button><button type="button" class="status" aria-describedby="gesture-help"><span class="status-dot"></span><span id="status-text" aria-live="polite">开启手势感应</span></button></div>
+          <p class="gesture-hint" id="gesture-help">张掌绽放 · 握拳聚拢 · 轻捏摘回忆 · 左右挥手唤流星雨</p>
+        </header>
+        <div id="scene-view"><canvas id="space" aria-label="星光粒子圣诞树"></canvas></div>
+        <section class="hero">
+          <h1>把祝福<br />点亮成一棵<em>树</em></h1>
+          <p class="hero-copy"></p>
+          <div id="box-offer" hidden>
+            <h2>圣诞回忆礼盒</h2>
+            <p id="offer-copy">把照片排成一段回忆，逐张配文，再写下对方的名字和你的署名。支付确认后可领取专属礼物链接，收礼人免费拆开。</p>
+            <div class="offer-actions"><button type="button" id="try-box" class="send-button">开始制作礼盒 →</button><button type="button" id="recover-order" aria-haspopup="dialog" hidden>我的订单 <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </section>
+
+
+        <dialog id="maker" class="gift-workspace" aria-labelledby="composer-title">
+          <header class="composer-head">
+            <h2 id="composer-title">制作礼盒</h2>
+            <button type="button" id="maker-close" class="sheet-close" aria-label="关闭制作">×</button>
+          </header>
+          <ol class="maker-steps" aria-label="制作进度"><li>写贺卡</li><li>排照片</li><li>检查礼盒</li></ol>
+          <fieldset id="box-editor" hidden>
+            <legend class="sr-only">编辑礼盒</legend>
+            <section class="letter-paper" aria-label="圣诞贺卡">
+              <div class="postage" aria-hidden="true"><i></i></div>
+              <label for="box-to">送给</label>
+              <input id="box-to" aria-describedby="editor-error" maxlength="32" placeholder="收礼人的称呼" aria-required="true">
+              <div class="wish-heading"><label for="wish-input">祝福语</label><small id="wish-count">7 / 24</small></div>
+              <textarea id="wish-input" rows="2" maxlength="24" aria-describedby="wish-count">愿你被温柔拥抱</textarea>
+              <label for="box-from">署名</label>
+              <input id="box-from" aria-describedby="editor-error" maxlength="32" placeholder="你的名字" aria-required="true">
+            </section>
+            <section class="album-pane" aria-labelledby="album-title" hidden>
+              <header><h3 id="album-title">回忆相册</h3><small id="album-count">0 / 12</small></header>
+              <button type="button" id="box-add-photo"><i class="photo-mark" aria-hidden="true"></i><span>添加照片</span><small>可多选，最多 12 张</small></button>
+              <input id="photo-input" type="file" accept="image/*" multiple>
+              <div id="box-album"></div>
+              <p id="upload-feedback" role="status"></p>
+            </section>
+            <section id="box-summary" hidden>
+              <p id="summary-to"></p><h3 id="summary-wish"></h3><p id="summary-from"></p>
+              <div id="summary-photos"></div><p id="summary-count"></p>
+              <button id="box-preview" type="button">体验收礼人的开盒过程</button>
+            </section>
+          </fieldset>
+          <p id="editor-error" role="alert" hidden></p>
+          <footer class="composer-actions">
+            <button id="maker-back" hidden type="button">上一步</button>
+            <div><button id="maker-next" type="button" class="send-button">下一步：添加照片</button><button id="send-button" hidden class="send-button" disabled>前往付款 <span aria-hidden="true">→</span></button></div>
+          </footer>
+        </dialog>
+        <section id="received-album" hidden aria-label="我的礼物">
+          <span id="mode-label" aria-live="polite">聚拢</span><div id="photo-list" aria-label="礼物相册"></div><span id="photo-status" aria-live="polite"></span>
+          <div><button id="box-replay" hidden>再次拆开礼盒</button><button id="reshare" class="send-button" disabled>分享这份礼物</button></div>
+        </section>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="scene-fallback" class="scene-fallback">星光场景正在加载。若仍未出现，请刷新页面，或先制作祝福卡片。</div>
+      <div id="modal-backdrop" class="modal-backdrop">
+        <div class="modal">
+          <div class="modal-star">✦</div>
+          <h2>星愿已经点亮</h2>
+          <p id="modal-copy">愿你被温柔拥抱，愿每一次回望都有星光。</p>
+          <input id="gift-link" aria-label="专属礼物链接" readonly />
+          <button id="copy-link" class="modal-close">复制链接</button>
+          <button id="modal-share" class="modal-close">分享这份星愿 ↗</button>
+          <button id="modal-close" class="modal-close" style="margin-left: 7px;">关闭</button>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="guide-backdrop" class="camera-gate" aria-labelledby="camera-title" aria-describedby="camera-info">
+      <div class="gate-seal" aria-hidden="true">✧</div>
+      <button id="guide-close" class="sheet-close" type="button" aria-label="关闭摄像头引导">×</button>
+      <h2 id="camera-title">用手势打开礼盒</h2>
+      <p id="camera-info">开启摄像头，并在浏览器提示中允许访问。画面仅在本机用于识别手势。</p>
+      <p class="gate-pose">面向镜头，张开手掌片刻，缎带便会解开。</p>
+      <aside id="hand-lesson" role="status" hidden><div class="lesson-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><small id="lesson-status"></small><strong id="lesson-pose"></strong></div></aside>
+      <p id="camera-error" role="alert" hidden></p>
+      <button id="guide-start" class="send-button" type="button">开启摄像头</button>
+    </dialog>
+    <dialog id="keepsake" aria-labelledby="keepsake-title">
+      <button id="keepsake-close" aria-label="收起回忆卡">×</button><h2 id="keepsake-title"></h2>
+      <article id="keepsake-paper"><img id="keepsake-photo" alt=""><i id="keepsake-star" aria-hidden="true">✦</i>
+        <p id="keepsake-line"></p><p id="keepsake-sign"></p></article>
+      <footer><span id="keepsake-index" aria-live="polite"></span></footer>
+      <p>松开再捏可翻页，握拳收起</p>
+      <button type="button" data-music>关闭音乐</button>
+    </dialog>
+    <div id="wish-sky" role="status" hidden>
+      <canvas class="meteor-field" aria-hidden="true"></canvas>
+      <div class="meteor-dedication"><span id="sky-to"></span><blockquote id="sky-wish"></blockquote><span id="sky-sign"></span></div>
+    </div>
+    <dialog id="story" aria-labelledby="story-title">
+      <div class="universe">
+        <canvas class="stardust" aria-hidden="true"></canvas>
+        <button type="button" data-music class="story-music">关闭音乐</button>
+        <button id="story-close" aria-label="关闭礼盒">×</button>
+        <div class="unboxing">
+          <header class="dedication"><p id="story-from"></p><h2 id="story-title"></h2></header>
+          <div class="reveal-stage">
+            <div class="dial" aria-hidden="true"><i>✧</i><i>✧</i></div>
+            <div class="rays" aria-hidden="true"></div>
+            <div id="wrapped" aria-hidden="true">
+              <span class="hovering-box"><span class="box-shadow"></span>
+              <span class="parcel"><i class="front"></i><i class="side"></i><i class="inside"></i></span>
+              <span class="lid"><i class="lid-face"></i><i class="lid-side"></i><i class="lid-top"></i>
+                <i class="bow left"></i><i class="bow right"></i><i class="knot"></i></span>
+              <span class="gift-tag">✦</span></span>
+            </div>
+            <figure class="memory-print" hidden><div class="photo-mount"><img id="story-image" alt=""></div><figcaption id="story-caption"></figcaption></figure>
+            <article class="wish-letter" hidden><i aria-hidden="true">✦</i><p id="letter-to"></p><h3 id="letter-wish"></h3><footer id="letter-from"></footer></article>
+          </div>
+          <footer class="story-nav"><p id="story-copy" aria-live="polite"></p><button id="story-preview-next" type="button" hidden>开始预览</button>
+            <div id="palm-progress" aria-hidden="true"><i></i></div>
+          </footer>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="order-library" aria-labelledby="order-library-title">
+      <header><h2 id="order-library-title">我的礼盒订单</h2><button type="button" id="library-close" aria-label="关闭订单列表">×</button></header>
+      <p>此浏览器保存的订单</p>
+      <div id="library-items"></div>
+    </dialog>
+    <dialog id="checkout" class="box-dialog" aria-labelledby="pay-title"><button id="pay-close" class="dialog-close">关闭</button>
+      <div class="dialog-kicker">圣诞回忆礼盒</div><h2 class="dialog-title" id="pay-title">订单付款</h2><p id="pay-message" role="status"></p>
+      <div hidden id="progress" class="payment-steps" aria-label="付款步骤"><div class="payment-step active">扫码付款</div><div class="payment-step">提交单号</div><div class="payment-step">领取礼盒</div></div>
+      <section id="manual-pay" hidden>
+        <div class="order-line"><span id="manual-order"></span><button id="copy-order" type="button">复制订单号</button></div>
+        <div id="manual-form" class="payment-card">
+          <label>收款平台 <select id="manual-channel"></select></label>
+          <div id="scan-pane"><img id="receipt-code" alt="收款码">
+          <p>长按保存收款码，在对应 App 中识别。付款备注请填礼盒订单号。</p>
+          <button id="enter-reference" type="button">已完成付款，填写交易单号 →</button></div>
+          <form id="manual-claim" hidden>
+            <label>支付账单中的交易单号 <input id="manual-reference" required maxlength="80" minlength="8" autocomplete="off"></label>
+            <button type="submit">提交交易单号</button><button type="button" id="back-scan">返回收款码</button>
+          </form>
+        </div>
+      </section>
+      <div id="pay-actions"><button id="pay-ali">支付宝</button></div>
+      <a id="open-paid" hidden>打开已购礼盒</a>
+      <button id="save-recovery">保存私密找回链接</button><input id="private-link" aria-label="私密订单链接" readonly hidden>
+    </dialog>
+    <script src="/vendor/three.min.js"></script>
+    <script type="module">
+      import { cameraController, showCameraGuide } from '/src/gesture-camera.js';
+      const THREE = window.THREE;
+      const appBooted = Boolean(THREE);
+      document.documentElement.dataset.sceneReady = String(appBooted);
+
+      const sceneFallback = document.getElementById('scene-fallback');
+      const statusText = document.getElementById('status-text');
+      const notify = (message) => {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(notify.timer);
+        notify.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      };
+      if (!appBooted) {
+        statusText.textContent = '场景资源加载失败';
+        sceneFallback.classList.add('show');
+        document.querySelector('.status').onclick = () => showCameraGuide();
+      } else {
+      window.__starlitAppBooted = true;
+      const canvas = document.getElementById('space');
+      const sceneView = document.getElementById('scene-view');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 2.8, 12.3);
+      let renderer;
+      let context;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      } catch {
+        const replacement = canvas.cloneNode();
+        canvas.replaceWith(replacement);
+        context = replacement.getContext('2d');
+      }
+
+      const treeGroup = new THREE.Group();
+      treeGroup.position.y = -0.35;
+      scene.add(treeGroup);
+      const clock = new THREE.Clock();
+      const particleCount = 2100;
+      const base = new Float32Array(particleCount * 3);
+      const scatter = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      const palette = [new THREE.Color('#f4c56b'), new THREE.Color('#9de1c5'), new THREE.Color('#ed9387'), new THREE.Color('#f7ead1')];
+
+      for (let i = 0; i < particleCount; i += 1) {
+        const t = i / (particleCount - 1);
+        const y = t * 5.9;
+        const radius = (1 - t) * 2.35 + 0.10;
+        const angle = t * Math.PI * 36 + Math.random() * 0.7;
+        const wobble = (Math.random() - 0.5) * 0.25;
+        const x = Math.cos(angle) * (radius + wobble);
+        const z = Math.sin(angle) * (radius + wobble);
+        const index = i * 3;
+        base[index] = x; base[index + 1] = y; base[index + 2] = z;
+        const spread = 1.0 + Math.random() * 2.5;
+        scatter[index] = (Math.random() - 0.5) * 7.2 * spread;
+        scatter[index + 1] = (Math.random() - 0.5) * 5.6 * spread + 2.4;
+        scatter[index + 2] = (Math.random() - 0.5) * 4.8 * spread;
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        colors[index] = c.r; colors[index + 1] = c.g; colors[index + 2] = c.b;
+      }
+      const particleGeometry = new THREE.BufferGeometry();
+      particleGeometry.setAttribute('position', new THREE.BufferAttribute(base.slice(), 3));
+      particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const particleMaterial = new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+      const particles = new THREE.Points(particleGeometry, particleMaterial);
+      treeGroup.add(particles);
+
+      const starGeometry = new THREE.BufferGeometry();
+      const starPositions = new Float32Array(520 * 3);
+      for (let i = 0; i < 520; i += 1) {
+        starPositions[i * 3] = (Math.random() - 0.5) * 16;
+        starPositions[i * 3 + 1] = Math.random() * 9 - 1;
+        starPositions[i * 3 + 2] = (Math.random() - 0.5) * 7 - 1;
+      }
+      starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+      scene.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: '#bfe5d2', size: 0.025, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending })));
+
+      const star = new THREE.Group();
+      const starShape = new THREE.Shape();
+      for (let i = 0; i < 10; i += 1) {
+        const radius = i % 2 === 0 ? 0.38 : 0.17;
+        const angle = -Math.PI / 2 + (i * Math.PI / 5);
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        if (i === 0) starShape.moveTo(x, y); else starShape.lineTo(x, y);
+      }
+      starShape.closePath();
+      const starMesh = new THREE.Mesh(new THREE.ShapeGeometry(starShape), new THREE.MeshBasicMaterial({ color: '#ffe4a2', transparent: true, opacity: .95, side: THREE.DoubleSide }));
+      starMesh.position.set(0, 6.15, 0); starMesh.rotation.z = .18; star.add(starMesh);
+      const starGlow = new THREE.Mesh(new THREE.CircleGeometry(.62, 32), new THREE.MeshBasicMaterial({ color: '#f4c56b', transparent: true, opacity: .12, blending: THREE.AdditiveBlending }));
+      starGlow.position.copy(starMesh.position); starGlow.position.z = -0.03; star.add(starGlow); treeGroup.add(star);
+
+      const photoGroup = new THREE.Group();
+      treeGroup.add(photoGroup);
+
+      const cardMeshes = [];
+      function makeCardTexture(image) {
+        const cardCanvas = document.createElement('canvas'); cardCanvas.width = 360; cardCanvas.height = 440;
+        const ctx = cardCanvas.getContext('2d');
+        ctx.fillStyle = '#f3e9d2'; ctx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+        ctx.fillStyle = '#153b37'; ctx.fillRect(20, 20, 320, 350);
+        if (image) {
+          const scale = Math.max(320 / image.width, 350 / image.height);
+          const w = image.width * scale; const h = image.height * scale;
+          ctx.save(); ctx.beginPath(); ctx.rect(20, 20, 320, 350); ctx.clip();
+          ctx.drawImage(image, 180 - w / 2, 195 - h / 2, w, h); ctx.restore();
+        } else {
+          ctx.fillStyle = '#9dcfb8'; ctx.font = '84px Georgia'; ctx.textAlign = 'center'; ctx.fillText('✦', 180, 235);
+          ctx.fillStyle = '#d7e8dc'; ctx.font = '16px sans-serif'; ctx.fillText('YOUR MEMORY HERE', 180, 300);
+        }
+        ctx.fillStyle = '#153b37'; ctx.font = '17px Georgia'; ctx.textAlign = 'center'; ctx.fillText('with a little starlight', 180, 406);
+        return new THREE.CanvasTexture(cardCanvas);
+      }
+      function hangCards(images) {
+        for (const mesh of cardMeshes) {
+          photoGroup.remove(mesh);
+          mesh.material.map.dispose();
+          mesh.material.dispose();
+          mesh.geometry.dispose();
+        }
+        cardMeshes.length = 0;
+        const cards = images.length ? images : [null, null, null];
+        cards.forEach((image, index) => {
+          const angle = -.65 + index * 2.4;
+          const y = .85 + (index + .5) * 3.65 / cards.length;
+          const radius = (1 - y / 6) * 2.2 + .35;
+          const texture = makeCardTexture(image);
+          texture.colorSpace = THREE.SRGBColorSpace;
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(.92, 1.12),
+            new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
+          mesh.position.set(Math.sin(angle) * radius, y, Math.cos(angle) * radius);
+          mesh.rotation.y = angle * .55;
+          photoGroup.add(mesh);
+          cardMeshes.push(mesh);
+        });
+      }
+      hangCards([]);
+      window.addEventListener('gift-photos', event => hangCards(event.detail));
+
+      window.addEventListener('memory-origin', ({detail}) => {
+        const mesh = cardMeshes[detail.index];
+        if (!mesh) return;
+        const point = mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+        const bounds = sceneView.getBoundingClientRect();
+        detail.receive({x:bounds.left+(point.x+1)*bounds.width/2, y:bounds.top+(1-point.y)*bounds.height/2});
+      });
+
+      let mode = 'tree';
+      let handX = 0.5;
+      let handSeen = false;
+
+      const modeLabel = document.getElementById('mode-label');
+      const toast = document.getElementById('toast');
+      function showToast(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200); }
+      function setMode(next, source) {
+        mode = next;
+        const labels = { tree: '聚拢', bloom: '绽放', orbit: '旋转' };
+        modeLabel.textContent = labels[next];
+        if (source === 'gesture') showToast(next === 'bloom' ? '手掌展开 · 星光绽放' : '手掌收拢 · 礼物归位');
+      }
+
+
+      const video = document.createElement('video'); video.setAttribute('playsinline', ''); video.style.display = 'none'; document.body.appendChild(video);
+      function fingerOpen(landmarks, tip, pip) { return landmarks[tip].y < landmarks[pip].y; }
+      function handleHands(results) {
+        const hand = results.multiHandLandmarks?.[0];
+        handSeen = Boolean(hand);
+        if (hand) handX = hand[9].x;
+        const openCount = hand ? [8,12,16,20].filter(tip => fingerOpen(hand,tip,tip-2)).length : 0;
+        const ordinary = window.dispatchEvent(new CustomEvent('tree-hand', {cancelable:true,
+          detail:{hand,openCount,aspect:video.videoWidth / video.videoHeight || 1}}));
+        if (!hand || !ordinary || document.querySelector('dialog[open]:not(#keepsake),.modal-backdrop.show')) return;
+        if (openCount >= 3 && mode !== 'bloom') setMode('bloom', 'gesture');
+        if (openCount <= 1 && mode !== 'tree') setMode('tree', 'gesture');
+      }
+      cameraController(video, handleHands, showToast, setMode);
+      window.addEventListener('tree-camera-stop',()=>{handSeen=false;handX=.5;});
+
+      function resizeScene() {
+        const width = sceneView.clientWidth, height = sceneView.clientHeight;
+        if (!width || !height) return;
+        camera.aspect = width / height;
+        camera.position.z = Math.max(13.8, 9.4 / camera.aspect);
+        camera.updateProjectionMatrix();
+        if (renderer) renderer.setSize(width, height, false);
+        else { context.canvas.width = width; context.canvas.height = height; }
+      }
+      resizeScene();
+      new ResizeObserver(resizeScene).observe(sceneView);
+      const projected = new THREE.Vector3();
+      function paintCanvas(position) {
+        const width = context.canvas.width, height = context.canvas.height;
+        scene.updateMatrixWorld(true);
+        camera.updateMatrixWorld(true);
+        context.clearRect(0, 0, width, height);
+        for (let i = 0; i < particleCount; i++) {
+          projected.fromArray(position, i * 3).applyMatrix4(treeGroup.matrixWorld).project(camera);
+          context.fillStyle = ['#ffe4ab', '#7dc9ac', '#e79986'][i % 3];
+          context.fillRect((projected.x + 1) * width / 2, (1 - projected.y) * height / 2, 3, 3);
+        }
+        starMesh.getWorldPosition(projected).project(camera);
+        context.fillStyle = '#ffd785';
+        context.font = '30px serif';
+        context.textAlign = 'center';
+        context.fillText('★', (projected.x + 1) * width / 2, (1 - projected.y) * height / 2);
+        for (const mesh of cardMeshes) {
+          mesh.getWorldPosition(projected).project(camera);
+          const size = height / camera.position.z * photoGroup.scale.x;
+          context.drawImage(mesh.material.map.image, (projected.x + 1) * width / 2 - size / 2,
+            (1 - projected.y) * height / 2 - size * .6, size, size * 1.22);
+        }
+      }
+
+      const story = document.getElementById('story');
+      let animationFrame = null;
+      function stopAnimation() {
+        if (animationFrame === null) return;
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+      function resumeAnimation() {
+        if (document.hidden || story.open || animationFrame !== null) return;
+        animate();
+      }
+      function animate() {
+        if (document.hidden || story.open) {
+          animationFrame = null;
+          return;
+        }
+        animationFrame = requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        const position = particleGeometry.attributes.position.array;
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          const target = mode === 'bloom' ? scatter : base;
+          const wave = Math.sin(elapsed * 1.5 + i * .013) * (mode === 'bloom' ? .025 : .012);
+          position[i] += (target[i] + wave - position[i]) * .045;
+          position[i + 1] += (target[i + 1] + wave - position[i + 1]) * .045;
+          position[i + 2] += (target[i + 2] + wave - position[i + 2]) * .045;
+        }
+        particleGeometry.attributes.position.needsUpdate = true;
+        treeGroup.rotation.y += (mode === 'orbit' ? .008 : .0018) + (handX - .5) * .0014;
+        treeGroup.rotation.x = Math.sin(elapsed * .3) * .014;
+        star.rotation.y = Math.sin(elapsed * 1.8) * .2;
+        starGlow.scale.setScalar(1 + Math.sin(elapsed * 2.4) * .08);
+        photoGroup.rotation.y = Math.sin(elapsed * .35) * .08;
+        cardMeshes.forEach((mesh, index) => { mesh.position.y += Math.sin(elapsed * .9 + index) * .0008; });
+        if (renderer) renderer.render(scene, camera);
+        else paintCanvas(position);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAnimation();
+        else resumeAnimation();
+      });
+      window.addEventListener('pagehide', stopAnimation);
+      window.addEventListener('pageshow', resumeAnimation);
+      story.addEventListener('toggle', resumeAnimation);
+      story.addEventListener('close', resumeAnimation);
+      animate();
+      }
+    </script>
+    <script type="module" src="/src/gift.js"></script>
+  </body>
+</html>

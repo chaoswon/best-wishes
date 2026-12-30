@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starlit Gift — Vertical Film (v10)</title>
+  <link rel="stylesheet" href="assets/fonts/local-fonts.css">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #04100f; overflow: hidden; }
+    #film { display: block; width: 100vw; height: 100vh; object-fit: contain; background: #04100f; }
+    #boot-error { position: fixed; inset: auto 24px 24px 24px; padding: 14px 18px; border: 1px solid #8d5a3a;
+      background: #2a120e; color: #ffd9c0; font: 13px/1.5 ui-monospace, monospace; display: none; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+  <canvas id="film" width="1080" height="1920" aria-label="Starlit Gift vertical film"></canvas>
+  <pre id="boot-error"></pre>
+  <script type="module" src="./js/v10.js"></script>
+</body>
+</html>
